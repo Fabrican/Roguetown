@@ -868,7 +868,7 @@
 		message_admins("[key_name_admin(C)] has taken control of ([ADMIN_LOOKUPFLW(M)])")
 		M.ghostize(0,drawskip=TRUE)
 		M.key = C.key
-		if(!QDELETED(C))	
+		if(!QDELETED(C))
 			qdel(C)
 		return TRUE
 	else

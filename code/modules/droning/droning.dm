@@ -16,8 +16,8 @@ SUBSYSTEM_DEF(droning)
 		kill_droning(entering)
 		return
 */
-	var/list/last_droning = list()
-	last_droning |= entering.last_droning_sound
+//	var/list/last_droning = list()
+//	last_droning |= entering.last_droning_sound
 	var/list/new_droning = list()
 	new_droning |= area_entered.droning_sound_current
 
@@ -27,8 +27,8 @@ SUBSYSTEM_DEF(droning)
 		new_droning = list('sound/music/spice.ogg')
 
 	//Same ambience, don't bother
-	if(last_droning ~= new_droning)
-		return
+/*	if(last_droning ~= new_droning)
+		return*/
 	play_area_sound(area_entered, entering)
 
 /datum/controller/subsystem/droning/proc/play_area_sound(area/area_player, client/listener)
@@ -87,7 +87,7 @@ SUBSYSTEM_DEF(droning)
 
 	//kill the previous droning sound
 	kill_droning(dreamer)
-	var/sound/combat_music = sound(pick(music), repeat = TRUE, wait = 0, channel = CHANNEL_BUZZ, volume = dreamer?.prefs.musicvol)
+	var/sound/combat_music = null//sound(pick(music), repeat = TRUE, wait = 0, channel = CHANNEL_BUZZ, volume = dreamer?.prefs.musicvol)
 	SEND_SOUND(dreamer, combat_music)
 	dreamer.droning_sound = combat_music
 	dreamer.last_droning_sound = combat_music.file

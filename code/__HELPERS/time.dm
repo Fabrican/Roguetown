@@ -24,7 +24,7 @@ GLOBAL_VAR_INIT(dayspassed, FALSE)
 
 /proc/settod()
 	var/time = station_time()
-//	var/oldtod = GLOB.tod
+	var/oldtod = GLOB.tod
 	if(time >= SSnightshift.nightshift_start_time || time <= SSnightshift.nightshift_dawn_start)
 		GLOB.tod = "night"
 		testing("set [tod]")
@@ -81,7 +81,7 @@ GLOBAL_VAR_INIT(dayspassed, FALSE)
 					GLOB.forecast = null
 				if("fog")
 					GLOB.forecast = null
-
+*/
 	if(GLOB.tod != oldtod)
 		if(GLOB.tod == "dawn")
 			GLOB.dayspassed++
@@ -90,13 +90,13 @@ GLOBAL_VAR_INIT(dayspassed, FALSE)
 		for(var/mob/living/player in GLOB.mob_list)
 			if(player.stat != DEAD && player.client)
 				player.do_time_change()
-*/
+
 	if(GLOB.tod)
 		return GLOB.tod
 	else
 		testing("COULDNT FIND TOD [GLOB.tod] .. [time]")
 		return null
-/*
+
 /mob/living/proc/do_time_change()
 	if(!mind)
 		return
@@ -140,7 +140,7 @@ GLOBAL_VAR_INIT(dayspassed, FALSE)
 	client.screen += D
 	animate(D, alpha = 255, time = 20, easing = EASE_IN)
 	addtimer(CALLBACK(src, PROC_REF(clear_time_icon), D), 30)
-*/
+
 /proc/station_time_debug(force_set)
 	if(isnum(force_set))
 		SSticker.gametime_offset = force_set
