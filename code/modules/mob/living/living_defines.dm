@@ -172,4 +172,4 @@
 
 
 	/// Default pitch for emotes, on humans this is modified by stats
-	var/voice_pitch = 1
+	var/voice_pitch = null

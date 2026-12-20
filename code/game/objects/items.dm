@@ -46,9 +46,9 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	///Sound uses when picking the item up (into my hands)
 	var/pickup_sound = "rustle"
 	///Sound uses when dropping the item, or when its thrown.
-	var/drop_sound = 'sound/foley/dropsound/gen_drop.ogg'
+	var/drop_sound = null //'sound/foley/dropsound/gen_drop.ogg'
 	//when being placed on a table play this instead
-	var/place_sound = 'sound/foley/dropsound/gen_drop.ogg'
+	var/place_sound = null //'sound/foley/dropsound/gen_drop.ogg'
 	var/list/swingsound = PUNCHWOOSH
 	var/list/parrysound = "parrywood"
 	var/w_class = WEIGHT_CLASS_NORMAL
@@ -198,7 +198,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	var/list/examine_effects = list()
 
 	///played when an item that is equipped blocks a hit
-	var/list/blocksound 
+	var/list/blocksound
 
 /obj/item/Initialize()
 	. = ..()
@@ -308,7 +308,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	if(sharpness) //give sharp objects butchering functionality, for consistency
 		AddComponent(/datum/component/butchering, 80 * toolspeed)
 
-	if(max_blade_int) 
+	if(max_blade_int)
 		//set blade integrity to randomized 60% to 100% if not already set
 		if(!blade_int)
 			blade_int = max_blade_int + rand(-(max_blade_int * 0.4), 0)
@@ -614,11 +614,11 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		return
 	pixel_x = initial(pixel_x)
 	pixel_y = initial(pixel_y)
-	if(isturf(loc))
-		if(!ontable())
-			var/oldy = pixel_y
-			pixel_y = pixel_y+5
-			animate(src, pixel_y = oldy, time = 0.5)
+//	if(isturf(loc))
+//		if(!ontable())
+//			var/oldy = pixel_y
+//			pixel_y = pixel_y+5
+//			animate(src, pixel_y = oldy, time = 0.5)
 	if(altgripped || wielded)
 		ungrip(user, FALSE)
 	item_flags &= ~IN_INVENTORY
@@ -686,7 +686,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 //if this is being done by a mob other than M, it will include the mob equipper, who is trying to equip the item to mob M. equipper will be null otherwise.
 //If you are making custom procs but would like to retain partial or complete functionality of this one, include a 'return ..()' to where you want this to happen.
 //Set disable_warning to TRUE if you wish it to not give you outputs.
-/obj/item/proc/mob_can_equip(mob/living/M, mob/living/equipper, slot, disable_warning = FALSE, bypass_equip_delay_self = FALSE)
+/obj/item/proc/mob_can_equip(mob/living/M, mob/living/equipper, slot, disable_warning = FALSE, bypass_equip_delay_self = TRUE)
 	if(twohands_required)
 		if(!disable_warning)
 			to_chat(M, span_warning("[src] is too bulky to carry with anything but my hands!"))
